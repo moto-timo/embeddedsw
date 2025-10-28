@@ -164,6 +164,13 @@ int main(void)
 {
 	BaseType_t stat;
 
+	xil_printf("\r\n");
+	xil_printf("========================================\r\n");
+	xil_printf("OpenAMP Matrix Multiply - Core %d\r\n", XPAR_CPU_ID);
+	xil_printf("RPMsg Service: %s\r\n", RPMSG_SERVICE_NAME);
+	xil_printf("========================================\r\n");
+	xil_printf("\r\n");
+
 	/* Create the tasks */
 	stat = xTaskCreate(processing, ( const char * ) "HW2",
 				1024, NULL, 2, &comm_task);
