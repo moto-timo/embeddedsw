@@ -233,6 +233,7 @@ cat /sys/kernel/debug/remoteproc/remoteproc1/trace0  # r5_1_trace
 A complete Linux userspace client application is provided in the [linux_host/](linux_host/) directory. This application demonstrates high-performance parallel processing with real-time features:
 
 **Key Features:**
+
 - High-resolution timer with 10ms interval
 - CPU affinity pinned to Cortex-A53 core 1
 - SCHED_FIFO real-time scheduling
@@ -252,7 +253,7 @@ sudo ./rpmsg_matrix_client
 
 **Sample Output:**
 
-```
+```text
 ===== Performance Statistics =====
 Total Requests:  100
 Total Responses: 100
@@ -273,6 +274,7 @@ R5_1 Statistics:
 ```
 
 See [linux_host/README.md](linux_host/README.md) for detailed documentation, including:
+
 - Building and cross-compilation
 - Real-time configuration
 - Performance tuning
