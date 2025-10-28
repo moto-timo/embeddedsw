@@ -125,6 +125,11 @@ int32_t main(int argc, char *argv[])
 	struct rpmsg_device *rpdev = NULL;
 	int32_t ret;
 
+	xil_printf("\r\n");
+	xil_printf("========================================\r\n");
+	xil_printf("OpenAMP Matrix Multiply - Core %d\r\n", XPAR_CPU_ID);
+	xil_printf("RPMsg Service: %s\r\n", RPMSG_SERVICE_NAME);
+	xil_printf("========================================\r\n");
 	LPRINTF("Starting application...\r\n");
 	/* Initialize platform */
 	ret = platform_init(argc, argv, &platform);

@@ -68,7 +68,11 @@ struct remote_resource_table __resource resources = {
 		.da =		(uint32_t)rsc_trace_buf,
 		.len =		sizeof(rsc_trace_buf),
 		.reserved =	0,
-		.name =		"r5_trace",
+#if XPAR_CPU_ID == 0
+		.name =		"r5_0_trace",
+#else
+		.name =		"r5_1_trace",
+#endif
 	},
 };
 

@@ -61,22 +61,38 @@ extern "C" {
 #endif /* POLL_BASE_ADDR */
 
 #ifndef IPI_CHN_BITMASK
+/* Default IPI channel mask for R5_0, overridden below for R5_1 */
 #define IPI_CHN_BITMASK     0x01000000
 #endif /* IPI_CHN_BITMASK */
 
 #endif /* VERSAL_NET */
 
+/* Core-specific configuration for dual R5 support */
 #if XPAR_CPU_ID == 0
-
+/* R5_0 Configuration */
 #ifndef SHARED_MEM_PA
 #define SHARED_MEM_PA  0x3ED40000UL
 #endif /* !SHARED_MEM_PA */
 
-#else
+#ifndef CORE_ID_STR
+#define CORE_ID_STR "R5_0"
+#endif /* !CORE_ID_STR */
 
+#else
+/* R5_1 Configuration */
 #ifndef SHARED_MEM_PA
 #define SHARED_MEM_PA  0x3EF40000UL
 #endif /* !SHARED_MEM_PA */
+
+#ifndef CORE_ID_STR
+#define CORE_ID_STR "R5_1"
+#endif /* !CORE_ID_STR */
+
+/* Override IPI channel mask for R5_1 if using ZynqMP */
+#if !defined(VERSAL_NET) && !defined(versal)
+#undef IPI_CHN_BITMASK
+#define IPI_CHN_BITMASK     0x02000000
+#endif
 
 #endif /* XPAR_CPU_ID */
 
