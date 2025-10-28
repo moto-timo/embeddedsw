@@ -228,27 +228,56 @@ cat /sys/kernel/debug/remoteproc/remoteproc1/trace0  # r5_1_trace
 4. Verify both cores respond correctly with their results
 5. Send multiple parallel requests to test concurrent operation
 
-### Example Host Application
+### Linux Host Application (PREEMPT_RT)
 
-```c
-// Pseudo-code for host application
-void test_dual_r5() {
-    // Open connections to both cores
-    int fd0 = rpmsg_create_ept("rpmsg-openamp-demo-channel-r5-0");
-    int fd1 = rpmsg_create_ept("rpmsg-openamp-demo-channel-r5-1");
+A complete Linux userspace client application is provided in the [linux_host/](linux_host/) directory. This application demonstrates high-performance parallel processing with real-time features:
 
-    // Send matrices to both cores in parallel
-    send_matrices(fd0, matrix_a1, matrix_b1);
-    send_matrices(fd1, matrix_a2, matrix_b2);
+**Key Features:**
+- High-resolution timer with 10ms interval
+- CPU affinity pinned to Cortex-A53 core 1
+- SCHED_FIFO real-time scheduling
+- Round-robin distribution to both R5 cores
+- Performance statistics and latency measurements
 
-    // Receive results from both cores
-    receive_result(fd0, &result1);
-    receive_result(fd1, &result2);
+**Quick Start:**
 
-    printf("R5_0 result: %d\n", result1);
-    printf("R5_1 result: %d\n", result2);
-}
+```bash
+# Build the client
+cd linux_host
+make
+
+# Run (requires R5 cores already loaded and started)
+sudo ./rpmsg_matrix_client
 ```
+
+**Sample Output:**
+
+```
+===== Performance Statistics =====
+Total Requests:  100
+Total Responses: 100
+Errors:          0
+
+R5_0 Statistics:
+  Requests:      50
+  Avg Latency:   245.32 us
+  Min Latency:   198.45 us
+  Max Latency:   312.67 us
+
+R5_1 Statistics:
+  Requests:      50
+  Avg Latency:   243.89 us
+  Min Latency:   201.23 us
+  Max Latency:   298.54 us
+==================================
+```
+
+See [linux_host/README.md](linux_host/README.md) for detailed documentation, including:
+- Building and cross-compilation
+- Real-time configuration
+- Performance tuning
+- Troubleshooting
+- Advanced usage examples
 
 ## Future Enhancements
 
