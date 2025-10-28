@@ -17,7 +17,7 @@ The implementation uses an **independent parallel processing** architecture:
 
 ### Communication Flow
 
-```
+```text
          Linux Host (A53)
               |
               +------ RPMsg ------+
@@ -63,7 +63,7 @@ Separate trace buffers allow independent debugging via debugfs on the Linux host
 
 Both the FreeRTOS and standalone versions now print core identification at startup:
 
-```
+```text
 ========================================
 OpenAMP Matrix Multiply - Core 0
 RPMsg Service: rpmsg-openamp-demo-channel-r5-0
@@ -82,7 +82,8 @@ RPMsg Service: rpmsg-openamp-demo-channel-r5-0
 
 The same source code is used for both cores. The `XPAR_CPU_ID` macro automatically selects the correct configuration:
 
-#### For R5_0:
+#### For R5_0
+
 ```bash
 # Build with XPAR_CPU_ID=0 (usually set automatically by build system)
 # The application will use:
@@ -91,7 +92,8 @@ The same source code is used for both cores. The `XPAR_CPU_ID` macro automatical
 #   - Service name: rpmsg-openamp-demo-channel-r5-0
 ```
 
-#### For R5_1:
+#### For R5_1
+
 ```bash
 # Build with XPAR_CPU_ID=1 (usually set automatically by build system)
 # The application will use:
@@ -153,7 +155,7 @@ rpmsg_create_ept(fd, "rpmsg-openamp-demo-channel-r5-1");
 
 ## Memory Map
 
-```
+```text
 ZynqMP Memory Layout:
 
 DDR Region (R5 Accessible):
@@ -205,12 +207,15 @@ cat /sys/kernel/debug/remoteproc/remoteproc1/trace0  # r5_1_trace
 ### Common Issues
 
 #### Issue: Only one core responds
+
 **Solution**: Check that both cores are started and using different IPI masks
 
 #### Issue: IPI conflicts
+
 **Solution**: Verify XPAR_CPU_ID is correctly set during build
 
 #### Issue: Shared memory corruption
+
 **Solution**: Ensure each core uses its designated memory region
 
 ## Testing
